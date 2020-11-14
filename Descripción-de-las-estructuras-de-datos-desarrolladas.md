@@ -1,1 +1,3 @@
-...
+## **Lista enlazada simple**
+
+Este tipo de estructura de datos se utilizó como medio para almacenar la metadata de cada uno de los tracks extraída del archivo raw_tracks.csv de tal forma que cada una de las líneas representa un track y por medio de un condicional se filtró la información para obtener solamente la que nos interesaba en términos del proyecto para los atributos de un objeto tipo Track: título, género musical, artista, album, duración y el id del track cuyo fin es poder relacionarlo con su correspondiente archivo mp3. Por lo tanto, cada uno de los nodos de la lista enlaza simple tendrá almacenados objetos de tipo Track. Además, resultó de gran utilidad ya que el manejo de la memoria se realizó con base en  el tamaño de la lista enlazada y el tamaño en bytes que consume la información almacenada en sus nodos.
