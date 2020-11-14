@@ -1,14 +1,20 @@
-**Patrón de Diseño: Facade**
+## **Paginación**
+El sistema de carga de la metadata de canciones está diseñado para que sea escalable, de manera que no se resienta el cargar una cantidad grande de canciones, en términos de desempeño. Esto se logra paginando
+
+***
+
+## **Patrón de Diseño: Facade**
 
 Puesto a que el sistema desarrollado implica una compleja red de relaciones entre varias clases, se decidió crear una clase que actúe como _facade_ (clase MainWindow), de manera que sea esta la que maneje los procesos de instanciación y llamados de métodos importantes para facilitar el manejo de parte del cliente, y liberarle responsabilidades. En este caso, el cliente correspondería a la clase Main, que es el punto de entrada para ejecutar el programa.
 
 ***
 
-**Patrón de Diseño: Singleton**
+## **Patrón de Diseño: Singleton**
 
-Cada vez que el REST API obtiene una petición, se genera una instancia de la clase del servicio al cual se accede. Por lo tanto, hay muchas instancias que deberán de acceder a los árboles que almacenan la información del server. Estos árboles deberán de almacenar la información de forma estática por lo que deberían de tener una única instancia. Para solucionar el problema de las múltiples intancias de las clases del server con cada petición, se utilizó un patrón de diseño creacional de tipo Singleton en cada uno de los árboles (AVL, Binario y Splay) para que cada vez que se necesite manejar la información de cada árbol, se acceda a una única instancia general.
+Se creó una clase llamada OS, la cual se encarga de hacer una lectura del sistema operativo con el cual se esté ejecutando el programa, validando si el sistema corresponde a una distro de Linux, o por otro lado, corresponde a MacOS. Esta clase es accesada desde varios puntos del programa para conocer su valor, y en función de este, tomar distintas decisiones para acoplarse de una manera correcta al sistema operativo utilizado. Así, habrían muchas instancias distintas de esta clase; por lo que se decidió implementar un patrón de diseño creacional de tipo Singleton para que cada vez que se necesite manejar la información sobre el sistema operativo, se acceda a una única instancia general.
 
+***
 
+## **Patrón de Diseño: Observer**
 
-
-# Patrón de Diseño: Observer
+Se utiliza un objeto de la clase QMediaPlayer del framework de Qt para acceder a los archivos de audio .mp3 y así poder reproducir las canciones. Luego, se necesita acceder a información importante como el tiempo que lleva la canción reproduciéndose y la duración total para implementar métodos como el movimiento del slider o el desplegar en la GUI dichos valores del tiempo. Sin embargo, el objeto de QMediaPlayer tarda algunos instantes en setear el valor de la duración de la canción, por lo que los otros algoritmos que dependen de este valor no deberían de ejecutarse hasta que el valor esté listo. Para logar saber el momento en que el objeto QMediaPlayer logra asignar dicho valor, se implementó un patrón de diseño observer, en el cual la clase DurationSubject es la encargada de hacer la subscripción del elemento QMediaPlayer, que será notificado cuando ocurra el cambio.
