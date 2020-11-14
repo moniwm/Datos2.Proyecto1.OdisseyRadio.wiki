@@ -1,7 +1,10 @@
 ## **Paginación**
-El sistema de carga de la metadata de canciones está diseñado para que sea escalable, de manera que no se resienta el cargar una cantidad grande de canciones, en términos de desempeño. Esto se logra paginando
+El sistema de carga de la metadata de canciones está diseñado para que sea escalable, de manera que no se resienta el cargar una cantidad grande de canciones, en términos de desempeño. Esto se logra paginando la lista enlazada que maneja la información de cada uno de los tracks. Para esto, se van a cargar en la lista únicamente la cantidad de canciones que correspondan a las que estén en: la página actual, la anterior y la siguiente. El tamaño de cada página tiene relación directa con la cantidad de canciones que el usuario sea capaz de observar en la ventana del ListView. Así, para ir rotando las canciones y que la lista conserve su tamaño, se implementa un scroll infinito con el cual se activa el evento que analiza cuáles canciones ir cambiando, una vez que el scroll bar llegue a alguno de los límites de la ventana. El tamaño de las paǵinas podrá variar si el usuario decide alargar o acortar la ventana de manera que la cantidad de canciones visible cambie también.
 
 ***
+
+## **Lectura de la memoria utilizada**
+Para llevar un control de los cambios en el desempeño del sistema cuando se utiliza la paginación con respecto a los momentos en los que no se usa, se hace una lectura de la memoria utilizada por la lista enlazada. Se recorre la lista obteniendo el tamaño en bytes de cada nodo que la contiene para desplegar así el valor total en pantalla.
 
 ## **Patrón de Diseño: Facade**
 
