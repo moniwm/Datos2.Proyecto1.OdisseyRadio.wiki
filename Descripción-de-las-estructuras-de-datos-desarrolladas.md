@@ -1,3 +1,8 @@
 ## **Lista enlazada simple**
 
 Este tipo de estructura de datos se utilizó como medio para almacenar la metadata de cada uno de los tracks extraída del archivo raw_tracks.csv de tal forma que cada una de las líneas representa un track y por medio de un condicional se filtró la información para obtener solamente la que nos interesaba en términos del proyecto para los atributos de un objeto tipo Track: título, género musical, artista, album, duración y el id del track cuyo fin es poder relacionarlo con su correspondiente archivo mp3. Por lo tanto, cada uno de los nodos de la lista enlaza simple tendrá almacenados objetos de tipo Track. Además, resultó de gran utilidad ya que el manejo de la memoria se realizó con base en  el tamaño de la lista enlazada y el tamaño en bytes que consume la información almacenada en sus nodos.
+
+***
+
+## **Cola de reproducción**
+La reproducción de las canciones en formato .mp3 se genera mediante una instancia de la clase QMediaPlayer. Para que al finalizar una canción, se empezara a reproducir la siguiente en las filas del ListView mostrada en la GUI, primeramente se intentó cambiando el path del archivo .mp3 al que apuntaba el objeto QMediaPlayer, por el path de la canción que seguiría en la lista; sin embargo, esta forma de implementarse dio problemas. Así, se tomó la alternativa de crear un QMediaPlaylist, el cual es parte de los atributos del objeto QMediaPlayer,y funciona como una cola que va añadiendo las próximas canciones a reproducirse. De esta forma, justo antes de que finalice la canción actual, se añade la siguiente y se saca de la cola a la anterior; cumpliendo así el objetivo de reproducir las canciones una tras otra de manera consecutiva.
